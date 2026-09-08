@@ -18,7 +18,10 @@ class _CategorySelectionPageState extends State<CategorySelectionPage> {
   @override
   void initState() {
     super.initState();
-    _loadCategories();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadCategories();
+    });
   }
 
   Future<void> _loadCategories() async {
@@ -45,7 +48,7 @@ class _CategorySelectionPageState extends State<CategorySelectionPage> {
     try {
       final provider = Provider.of<TransactionProvider>(context, listen: false);
       await provider.saveUserCategories(_selectedCategories.toList());
-      
+
       if (mounted) {
         Navigator.pushReplacementNamed(context, '/home');
       }
@@ -129,13 +132,13 @@ class _CategorySelectionPageState extends State<CategorySelectionPage> {
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       decoration: BoxDecoration(
-                        color: isSelected 
+                        color: isSelected
                             ? AppColors.neonGreen.withOpacity(0.2)
                             : AppColors.lightGrey,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: isSelected 
-                              ? AppColors.neonGreen 
+                          color: isSelected
+                              ? AppColors.neonGreen
                               : Colors.transparent,
                           width: 2,
                         ),
@@ -146,20 +149,20 @@ class _CategorySelectionPageState extends State<CategorySelectionPage> {
                           Icon(
                             category.icon,
                             size: 40,
-                            color: isSelected 
-                                ? AppColors.neonGreen 
+                            color: isSelected
+                                ? AppColors.neonGreen
                                 : category.color,
                           ),
                           const SizedBox(height: 12),
                           Text(
                             category.name,
                             style: TextStyle(
-                              color: isSelected 
-                                  ? AppColors.white 
+                              color: isSelected
+                                  ? AppColors.white
                                   : AppColors.textSecondary,
                               fontSize: 16,
-                              fontWeight: isSelected 
-                                  ? FontWeight.bold 
+                              fontWeight: isSelected
+                                  ? FontWeight.bold
                                   : FontWeight.normal,
                             ),
                           ),

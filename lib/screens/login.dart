@@ -41,6 +41,7 @@ class _LoginPageState extends State<LoginPage> {
         SnackBar(content: Text(e.message)),
       );
     } catch (e) {
+      print('Network Error: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

@@ -65,6 +65,7 @@ class _SignupPageState extends State<SignupPage> {
         );
       }
     } catch (e) {
+      print('Network Error: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(

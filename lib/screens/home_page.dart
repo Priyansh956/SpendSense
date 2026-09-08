@@ -28,10 +28,13 @@ class _HomePageState extends State<HomePage> with RouteAware {
   @override
   void initState() {
     super.initState();
-    Provider.of<TransactionProvider>(
-      context,
-      listen: false,
-    ).fetchTransactions();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<TransactionProvider>(
+        context,
+        listen: false,
+      ).fetchTransactions();
+    });
   }
 
   @override

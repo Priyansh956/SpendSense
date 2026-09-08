@@ -90,8 +90,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
             : _noteController.text.trim(),
       );
 
-      final provider =
-          Provider.of<TransactionProvider>(context, listen: false);
+      final provider = Provider.of<TransactionProvider>(context, listen: false);
       await provider.addTransaction(transaction);
 
       if (mounted) {
@@ -341,8 +340,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                           : AppColors.lightGrey,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color:
-                            isSelected ? category.color : Colors.transparent,
+                        color: isSelected ? category.color : Colors.transparent,
                         width: 2,
                       ),
                     ),
