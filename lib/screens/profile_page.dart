@@ -5,6 +5,7 @@ import '../providers/transaction_provider.dart';
 import '../models/category_model.dart';
 import '../services/api_service.dart';
 import 'edit_categories_page.dart';
+import 'forgot_password.dart';
 import 'login.dart';
 
 /// Profile Page - User settings and category management
@@ -168,29 +169,14 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
-  /// Send password reset email
-  Future<void> _changePassword() async {
-    try {
-      await ApiService.forgotPassword(email: _resolvedEmail);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Password reset request sent. Check your email.'),
-            backgroundColor: AppColors.success,
-            duration: Duration(seconds: 3),
-          ),
-        );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: ${e.toString()}'),
-            backgroundColor: AppColors.error,
-          ),
-        );
-      }
-    }
+  /// Open the password reset flow with this account's email filled in
+  void _changePassword() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ForgotPasswordPage(initialEmail: _resolvedEmail),
+      ),
+    );
   }
 
   /// Show account details dialog
@@ -697,6 +683,13 @@ class _ProfilePageState extends State<ProfilePage> {
             title: 'Account Details',
             subtitle: 'View your account information',
             onTap: _showAccountDetails,
+          ),
+          const Divider(color: AppColors.mediumGrey, height: 1),
+          _buildSettingsTile(
+            icon: Icons.lock_outline,
+            title: 'Change Password',
+            subtitle: 'Get a reset code by email',
+            onTap: _changePassword,
           ),
           const Divider(color: AppColors.mediumGrey, height: 1),
           _buildSettingsTile(

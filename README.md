@@ -16,7 +16,7 @@ SpendSense is a full-stack expense tracker. You can log income and expenses, see
 - **Summaries:** spending charts and category breakdowns over time
 - **Friends:** send, accept and reject friend requests
 - **Split expenses:** share a cost, track who has paid, and settle automatically once everyone has
-- **Accounts:** sign-up and login with hashed passwords and JWT sessions
+- **Accounts:** sign-up and login with hashed passwords and JWT sessions, and password reset with an emailed code
 
 ## Screenshots
 
@@ -50,18 +50,21 @@ flowchart LR
 | API | Node.js, Express 5 |
 | Database | MongoDB with Mongoose |
 | Auth | JWT (7-day expiry), bcrypt |
+| Email | Brevo |
 | Hosting | Render |
 
 The first version used Firebase Authentication and Firestore. I replaced them with this API to control the data model and business logic myself.
 
 ## API
 
-All routes need an `Authorization: Bearer <token>` header, except sign-up and login.
+All routes need an `Authorization: Bearer <token>` header, except sign-up, login and password reset.
 
 | Method | Route | Purpose |
 |---|---|---|
 | POST | `/auth/signup` | Create an account |
 | POST | `/auth/login` | Log in and get a token |
+| POST | `/auth/forgot-password` | Email a 6-digit reset code |
+| POST | `/auth/reset-password` | Set a new password with the code |
 | GET | `/auth/me` | Current user |
 | PATCH | `/auth/categories` | Update categories |
 | GET, POST | `/transactions/expenditure` | List (`page`, `limit`, `category`) or add transactions |
@@ -100,6 +103,10 @@ Create a `.env` file in that folder:
 MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=a_long_random_string
 PORT=8000
+
+# Optional: needed for password reset emails (https://www.brevo.com)
+BREVO_API_KEY=your_brevo_api_key
+MAIL_FROM=a_sender_address_verified_in_brevo
 ```
 
 ```bash
@@ -133,7 +140,6 @@ expense tracker api/    REST API
 ## Roadmap
 
 - Check on the server that split shares add up to the total
-- Password reset
 - Automated tests for the API and split logic
 - Push notifications for friend requests
 

@@ -182,6 +182,26 @@ class ApiService {
     }
   }
 
+  static Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String password,
+  }) async {
+    final res = await http.post(
+      Uri.parse('$baseUrl/auth/reset-password'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'email': email, 'code': code, 'password': password}),
+    );
+
+    final body = _decode(res);
+    if (res.statusCode != 200) {
+      throw ApiException(
+        body['message'] ?? 'Failed to reset password',
+        res.statusCode,
+      );
+    }
+  }
+
   // ---------------- Transactions ----------------
 
   static Future<List<Map<String, dynamic>>> getTransactions({
